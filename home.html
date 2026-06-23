@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+<style>
+  @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 0.7; } }
+  .animate-fade-overlay { animation: fadeInOverlay 2s ease-in-out forwards; }
+  .swiper-pagination { bottom: 15px !important; }
+  .swiper-pagination-bullet { background-color: white; opacity: 0.5; }
+  .swiper-pagination-bullet-active { background-color: #15803d; opacity: 1; }
+</style>
+
+<section id="hero" class="relative min-h-[400px] py-32 px-4 text-white overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <div class="swiper mySwiper h-full w-full">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide relative">
+          <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{% static "images/gol5.jpg" %}');"></div>
+          <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div class="swiper-slide relative">
+          <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{% static "images/gol6.jpg" %}');"></div>
+          <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+      </div>
+      <div class="swiper-pagination absolute w-full text-center"></div>
+    </div>
+    <div class="absolute inset-0 bg-black/70 animate-fade-overlay"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+      Welcome to <span class="text-green-300">Asaya NYSC Orientation Camp</span> / Kabba
+    </h1>
+    <p class="text-xl mb-8 max-w-3xl mx-auto text-white">
+      Your gateway to a memorable NYSC orientation experience in Kogi State. Discover camp activities, facilities, important updates, and everything you need to know before your orientation.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="{% url 'facilities' %}" class="bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+        <i class="fas fa-campground mr-3"></i> Explore Camp
+      </a>
+      <a href="{% url 'contact' %}" class="border-2 border-white text-white hover:bg-white/10 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+        <i class="fas fa-envelope mr-3"></i> Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="bg-white shadow-md py-6 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="p-2"><div class="text-3xl font-bold mb-1 text-green-700">2000+</div><div class="text-sm font-medium text-gray-600">Corp Members</div></div>
+        <div class="p-2"><div class="text-3xl font-bold mb-1 text-green-700">21 Days</div><div class="text-sm font-medium text-gray-600">Orientation Period</div></div>
+        <div class="p-2"><div class="text-3xl font-bold mb-1 text-green-700">10+</div><div class="text-sm font-medium text-gray-600">Camp Facilities</div></div>
+        <div class="p-2"><div class="text-3xl font-bold mb-1 text-green-700">20+</div><div class="text-sm font-medium text-gray-600">Activities & Programs</div></div>
+    </div>
+</div>
+
+<section id="about" class="py-16 px-4 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6"><span class="border-b-4 border-green-500 pb-2">About Our</span> Camp</h2>
+                <div class="prose text-gray-600">
+                    <p class="text-lg">Asaya Orientation Camp located in Kabba/Bunu Local Government Area of Kogi State stands as a milestone environment for launching Nigerian youth into dedicated national service.</p>
+                    <p class="mt-4">The camp provides rigorous physical, intellectual, and social training structures targeted to instill patriotic dedication. Here, we prioritize safety, discipline, and community integration to mold upstanding citizens ready to impact lives across Nigeria.</p>
+                </div>
+                <a href="{% url 'about' %}" class="mt-6 inline-flex items-center text-green-700 hover:text-green-900 font-medium">Learn more about camp history <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+            <div class="order-1 md:order-2 relative rounded-xl overflow-hidden shadow-xl border-4 border-white group">
+                <section class="relative w-full h-[320px] md:h-[420px] overflow-hidden">
+                    <div class="swiper aboutSwiper w-full h-full">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide relative w-full h-full"><img src="{% static 'images/gol03.jpg' %}" class="w-full h-full object-cover"><div class="absolute inset-0 bg-black/40"></div></div>
+                            <div class="swiper-slide relative w-full h-full"><img src="{% static 'images/gol12.jpg' %}" class="w-full h-full object-cover"><div class="absolute inset-0 bg-black/40"></div></div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 px-4 bg-white">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold text-gray-800 mb-3">Core Focus & <span class="text-green-600">Pillars</span></h2>
+<p class="text-lg text-gray-600 max-w-2xl mx-auto">Building a reliable template for nation-building and strategic youth deployment</p>
+</div>
+<div class="grid md:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 text-center"><div class="bg-gradient-to-br from-green-100 to-green-50 w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm"><i class="fas fa-shield-alt text-green-600 text-xl"></i></div><h3 class="text-lg font-bold text-gray-800 mb-2">Discipline</h3><p class="text-gray-600 text-sm">Building self-discipline and respect to structure through organized camp activities and military drills.</p></div>
+<div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 text-center"><div class="bg-gradient-to-br from-green-100 to-green-50 w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm"><i class="fas fa-star text-green-600 text-xl"></i></div><h3 class="text-lg font-bold text-gray-800 mb-2">Leadership</h3><p class="text-gray-600 text-sm">Develop future leaders who will drive positive trends across Nigerian communities.</p></div>
+<div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 text-center"><div class="bg-gradient-to-br from-green-100 to-green-50 w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm"><i class="fas fa-users text-green-600 text-xl"></i></div><h3 class="text-lg font-bold text-gray-800 mb-2">Teamwork</h3><p class="text-gray-600 text-sm">Fostering collaboration among corp members from diverse backgrounds and cultures.</p></div>
+<div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 text-center"><div class="bg-gradient-to-br from-green-100 to-green-50 w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm"><i class="fas fa-flag text-green-600 text-xl"></i></div><h3 class="text-lg font-bold text-gray-800 mb-2">National Unity</h3><p class="text-gray-600 text-sm">Promoting integrity and understanding among all young Nigerians from diverse spaces.</p></div>
+</div></div></section>
+
+<section id="infrastructure" class="relative min-h-[70svh] w-full text-white bg-black overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{% static "images/gol8.jpg" %}');"></div>
+    <div class="absolute inset-0 bg-black/70"></div>
+  </div>
+  <div class="relative z-10 flex items-center min-h-[70svh]">
+    <div class="max-w-6xl mx-auto px-4 py-16 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Camp Facilities & <span class="text-green-400">Infrastructure</span></h2>
+      <p class="text-lg md:text-xl mb-12 max-w-3xl mx-auto text-gray-300">Well-designed spaces matching standard guidelines to ensure safety, development, and standard livelihood throughout your 29 days orientation stay.</p>
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20"><h3 class="text-xl font-semibold text-green-400 mb-2">Accommodation Blocks</h3><p class="text-sm text-gray-200">Well-maintained hostels with bunk beds and basic amenities for corp members during the 29 days orientation.</p></div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20"><h3 class="text-xl font-semibold text-green-400 mb-2">Parade Ground</h3><p class="text-sm text-gray-200">Spacious parade ground for daily morning assemblies, drills, official swearing-in, and physical fitness exercises.</p></div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20"><h3 class="text-xl font-semibold text-green-400 mb-2">Lecture Halls</h3><p class="text-sm text-gray-200">Functional halls equipped for instructional lectures, SAED skill acquisition workshops, and educational sessions.</p></div>
+      </div>
+      <div class="flex justify-center gap-4"><a href="{% url 'facilities' %}" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg transition-all">View All Facilities</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="activities" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-3xl font-bold text-green-800 mb-6">Orientation Daily Run</h2>
+      <div class="space-y-4">
+          <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-600"><h5 class="font-bold text-gray-800 mb-1">Man O' War Drills</h5><p class="text-sm text-gray-600">Daily training of single courses for rock climbing, confidence-building drills, and developmental toughness updates.</p></div>
+          <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-600"><h5 class="font-bold text-gray-800 mb-1">Socials & Talent Showcase</h5><p class="text-sm text-gray-600">Daily night events, concert presentations, and cultural displays across all camp platoons.</p></div>
+      </div>
+    </div>
+    <img src="{% static 'images/sabir8.jpg' %}" class="rounded-xl shadow-lg h-80 w-full object-cover">
+  </div>
+</section>
+
+<section id="admissions" class="py-16 px-4 bg-green-700 text-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6"><span class="border-b-4 border-green-300 pb-2">Registration</span> & Documentation</h2>
+                <div class="prose text-green-100"><p class="text-lg">Every arriving prospective corp member must undergo immediate validation checks to verify operational standing and deploy kit distribution allocations safely.</p></div>
+                <div class="mt-8 space-y-4">
+                    <div class="flex items-start"><div class="bg-green-300 text-green-900 rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4 font-bold">1</div><div><h4 class="font-bold">Arrival & Biometrics</h4><p class="text-green-200 text-sm">Initial gateway scanning and fingerprint verification data logging.</p></div></div>
+                    <div class="flex items-start"><div class="bg-green-300 text-green-900 rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4 font-bold">2</div><div><h4 class="font-bold">Medical Screening</h4><p class="text-green-200 text-sm">Validation of health declarations and preliminary physical metrics recording.</p></div></div>
+                    <div class="flex items-start"><div class="bg-green-300 text-green-900 rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4 font-bold">3</div><div><h4 class="font-bold">Kit Collection & Hostel Allocation</h4><p class="text-green-200 text-sm">Receiving standard NYSC uniforms and secure room assignments mapping.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 px-4 bg-gradient-to-r from-green-800 to-green-600 text-white">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Access Your Secure Dashboard</h2>
+        <p class="text-xl mb-8 opacity-90 max-w-3xl mx-auto">Log in to manage your digital clearance tracking records, post files updates, or access camp notifications structures seamlessly.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="{% url 'register' %}" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+                <i class="fas fa-user-plus mr-3"></i> Create Account
+            </a>
+            <a href="{% url 'login' %}" class="border-2 border-white text-white hover:bg-white/10 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                <i class="fas fa-sign-in-alt mr-3"></i> Access Portal
+            </a>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  new Swiper(".mySwiper", {
+    loop: true,
+    effect: "fade",
+    autoplay: { delay: 5000, disableOnInteraction: false },
+    fadeEffect: { crossFade: true },
+    pagination: { el: ".mySwiper .swiper-pagination", clickable: true },
+  });
+  new Swiper(".aboutSwiper", {
+    loop: true,
+    autoplay: { delay: 4000, disableOnInteraction: false },
+    pagination: { el: ".aboutSwiper .swiper-pagination", clickable: true },
+  });
+});
+</script>
+{% endblock %}
